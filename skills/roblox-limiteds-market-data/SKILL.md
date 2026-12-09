@@ -3,7 +3,7 @@ name: roblox-limiteds-market-data
 description: Answer questions about the Roblox Limiteds market (RAP, resale prices, deals below RAP, new UGC releases, creators, portfolios, market cap, sales and claims, collections, how a beginner gets started) and about the RBX Invest site itself using the RBX Invest MCP server at https://rbxinvest.com/mcp. No key, no registration, read-only.
 ---
 
-# RBX Invest market data
+# Roblox Limiteds Market Data from RBX Invest
 
 Use this skill when a question is about Roblox Limiteds: what an item is worth,
 whether something is a deal, which creators release profitable items, what a

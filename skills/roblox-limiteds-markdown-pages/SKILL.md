@@ -3,7 +3,7 @@ name: roblox-limiteds-markdown-pages
 description: Fetch any RBX Invest item, creator, player, article or key site page as a Markdown document with a YAML front matter of Roblox Limited figures (RAP, lowest resale price, quantities), by appending .md to the path or sending Accept text/markdown. No key needed.
 ---
 
-# RBX Invest Markdown pages
+# Roblox Limiteds Markdown Pages from RBX Invest
 
 Use this skill when you need the figures for a specific Roblox Limited, UGC
 creator or collector, or a site-wide page, and you would rather read a document

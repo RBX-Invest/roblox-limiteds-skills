@@ -2,10 +2,18 @@ import { createHash } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 
 const indexUrl = new URL('https://rbxinvest.com/.well-known/agent-skills/index.json');
-const skills = new Map([
-  ['rbxinvest-market-data', 'roblox-limiteds-market-data'],
-  ['rbxinvest-markdown-pages', 'roblox-limiteds-markdown-pages'],
-]);
+const skills = [
+  {
+    sourceName: 'rbxinvest-market-data',
+    name: 'roblox-limiteds-market-data',
+    title: 'Roblox Limiteds Market Data from RBX Invest',
+  },
+  {
+    sourceName: 'rbxinvest-markdown-pages',
+    name: 'roblox-limiteds-markdown-pages',
+    title: 'Roblox Limiteds Markdown Pages from RBX Invest',
+  },
+];
 
 async function get(url) {
   const response = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(15000) });
@@ -14,7 +22,7 @@ async function get(url) {
 }
 
 const index = await (await get(indexUrl)).json();
-const guides = await Promise.all(Array.from(skills, async ([sourceName, name]) => {
+const guides = await Promise.all(skills.map(async ({ sourceName, name, title }) => {
   const entry = index.skills.find(skill => skill.name === sourceName);
   const url = new URL(`${sourceName}/SKILL.md`, indexUrl);
   if (entry?.type !== 'skill-md' || entry.url !== url.href) {
@@ -31,9 +39,12 @@ const guides = await Promise.all(Array.from(skills, async ([sourceName, name]) =
     throw new Error(`Missing published skill name in ${url}`);
   }
   const header = frontMatter[0].replace(`\nname: ${sourceName}\n`, `\nname: ${name}\n`);
-  let body = source.slice(frontMatter[0].length);
-  for (const [original, published] of skills) {
-    body = body.replaceAll('`' + original + '`', '`' + published + '`');
+  const sourceBody = source.slice(frontMatter[0].length);
+  const heading = /^# [^\n]+$/m;
+  if (!heading.test(sourceBody)) throw new Error(`Missing guide heading in ${url}`);
+  let body = sourceBody.replace(heading, `# ${title}`);
+  for (const other of skills) {
+    body = body.replaceAll('`' + other.sourceName + '`', '`' + other.name + '`');
   }
   return { name, markdown: header + body };
 }));
